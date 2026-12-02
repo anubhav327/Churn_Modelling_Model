@@ -1,5 +1,6 @@
 from fastapi import FastAPI,Depends
 from pydantic import BaseModel,Field
+from fastapi.middleware.cors import CORSMiddleware
 from typing import Literal
 import joblib
 
@@ -19,6 +20,14 @@ class ExistPrediction(BaseModel):
     EstimatedSalary : float = Field(...,gt=0.00)
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials= True,
+    allow_headers= ["*"],
+    allow_methods= ["*"]
+)
 
 geomap = {'France':0, 'Spain':1, 'Germany':2}
 genmap = {"Male":1,"Female":0}
