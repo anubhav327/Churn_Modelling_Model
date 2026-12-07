@@ -2,8 +2,8 @@
 
 A production-ready Machine Learning web application and REST API built with **FastAPI** and **Scikit-Learn** that predicts whether a bank customer is likely to exit (churn) or remain retained across European banking markets (`France`, `Spain`, `Germany`) with calibrated probability scoring.
 
-**Live Application:** `https://<your-render-service>.onrender.com`  
-**Interactive API Docs (Swagger):** `https://<your-render-service>about:sanitized`
+**Live Application:**  `https://churnguard-k7du.onrender.com`  
+**Interactive API Docs (Swagger):** ` https://onrender.com`
 
 ---
 
