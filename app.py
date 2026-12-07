@@ -1,6 +1,7 @@
 from fastapi import FastAPI,Depends
 from pydantic import BaseModel,Field
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.response import FileResponse
 from typing import Literal
 import joblib
 
@@ -35,6 +36,12 @@ genmap = {"Male":1,"Female":0}
 @app.get("/Existed")
 def Existed():
     return{"status":"ok"}
+@app.get("/")
+def serve_frontend():
+    return FileResponse("index.html")
+@app.get("/app.js")
+def serve_js():
+    return FileResponse("app.js")
 @app.post("/Account")
 def Account(E:ExistPrediction):
     Feature = [[E.CreditScore,geomap[E.Geography],genmap[E.Gender],E.Age,E.Tenure,E.Balance,
