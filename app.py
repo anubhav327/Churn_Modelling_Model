@@ -1,7 +1,7 @@
 from fastapi import FastAPI,Depends
 from pydantic import BaseModel,Field
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.response import FileResponse
+from fastapi.responses import FileResponse
 from typing import Literal
 import joblib
 
